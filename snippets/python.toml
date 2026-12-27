@@ -1,0 +1,89 @@
+[if]
+about = "if"
+text = '''
+if $1:
+    $0'''
+
+[ife]
+about = "if and else"
+text = '''
+if $1:
+    $2
+else:
+    $0'''
+
+[for]
+about = "for"
+text = '''
+for ${1:item} in ${2:items}:
+    $0'''
+
+[while]
+about = "while"
+text = '''
+while $1:
+    $0'''
+
+[with]
+about = "with"
+text = '''
+with ${1:open(path)} as ${2:file}:
+    $0'''
+
+[try]
+about = "try and except"
+text = '''
+try:
+    $1
+except ${2:Exception} as error:
+    $0'''
+
+[def]
+about = "function"
+text = '''
+def ${1:name}($2):
+    $0'''
+
+[met]
+about = "method"
+text = '''
+def ${1:name}(self$2):
+    $0'''
+
+[init]
+about = "constructor"
+text = '''
+def __init__(self, $1):
+    $0'''
+
+[class]
+about = "class"
+text = '''
+class ${1:Name}:
+    $0'''
+
+[data]
+about = "dataclass"
+text = '''
+@dataclass
+class ${1:Name}:
+    ${2:name}: ${3:str}$0'''
+
+[main]
+about = "when run as a program"
+text = '''
+if __name__ == "__main__":
+    ${1:main()}$0'''
+
+[test]
+about = "test"
+text = '''
+def test_$1():
+    $0'''
+
+[fix]
+about = "pytest fixture"
+text = '''
+@pytest.fixture
+def ${1:name}():
+    $0'''

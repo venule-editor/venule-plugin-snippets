@@ -1,0 +1,63 @@
+[if]
+about = "@if"
+text = '''
+@if ($1)
+    $0
+@endif'''
+
+[ife]
+about = "@if and @else"
+text = '''
+@if ($1)
+    $2
+@else
+    $0
+@endif'''
+
+[fore]
+about = "@foreach"
+text = '''
+@foreach (${1:$items} as ${2:$item})
+    $0
+@endforeach'''
+
+[forelse]
+about = "@forelse"
+text = '''
+@forelse (${1:$items} as ${2:$item})
+    $3
+@empty
+    $0
+@endforelse'''
+
+[auth]
+about = "@auth"
+text = '''
+@auth
+    $0
+@endauth'''
+
+[sec]
+about = "@section"
+text = '''
+@section('${1:content}')
+    $0
+@endsection'''
+
+[php]
+about = "@php"
+text = '''
+@php
+    $0
+@endphp'''
+
+[ec]
+about = "echo"
+text = '{{ $1 }}$0'
+
+[com]
+about = "component"
+text = '''
+<x-${1:name}>
+    $0
+</x-$1>'''

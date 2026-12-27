@@ -1,0 +1,40 @@
+name = "venule-snippets"
+version = "0.1.0"
+about = "Snippets for PHP, Blade, JavaScript, Python, Go, Rust, shell and HTML"
+api = 1
+
+[[snippets]]
+file = "snippets/php.toml"
+languages = ["php"]
+
+[[snippets]]
+file = "snippets/blade.toml"
+languages = ["blade"]
+
+[[snippets]]
+file = "snippets/html.toml"
+languages = ["blade", ".html", ".vue", ".svelte"]
+
+[[snippets]]
+file = "snippets/javascript.toml"
+languages = [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".vue", ".svelte"]
+
+[[snippets]]
+file = "snippets/typescript.toml"
+languages = [".ts", ".tsx", ".mts", ".cts"]
+
+[[snippets]]
+file = "snippets/python.toml"
+languages = [".py"]
+
+[[snippets]]
+file = "snippets/go.toml"
+languages = [".go"]
+
+[[snippets]]
+file = "snippets/rust.toml"
+languages = [".rs"]
+
+[[snippets]]
+file = "snippets/shell.toml"
+languages = [".sh", ".bash", ".zsh"]

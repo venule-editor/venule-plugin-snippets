@@ -1,0 +1,88 @@
+[if]
+about = "if"
+text = '''
+if $1 {
+	$0
+}'''
+
+[ife]
+about = "if and else"
+text = '''
+if $1 {
+	$2
+} else {
+	$0
+}'''
+
+[err]
+about = "return the error"
+text = '''
+if err != nil {
+	return ${1:err}
+}$0'''
+
+[for]
+about = "for"
+text = '''
+for ${1:i} := 0; $1 < $2; $1++ {
+	$0
+}'''
+
+[forr]
+about = "for range"
+text = '''
+for ${1:_}, ${2:item} := range ${3:items} {
+	$0
+}'''
+
+[switch]
+about = "switch"
+text = '''
+switch $1 {
+case $2:
+	$3
+default:
+	$0
+}'''
+
+[fun]
+about = "function"
+text = '''
+func ${1:name}($2) $3 {
+	$0
+}'''
+
+[met]
+about = "method"
+text = '''
+func (${1:s} *${2:Type}) ${3:name}($4) $5 {
+	$0
+}'''
+
+[str]
+about = "struct"
+text = '''
+type ${1:Name} struct {
+	$0
+}'''
+
+[int]
+about = "interface"
+text = '''
+type ${1:Name} interface {
+	$0
+}'''
+
+[test]
+about = "test"
+text = '''
+func Test$1(t *testing.T) {
+	$0
+}'''
+
+[run]
+about = "test in a test"
+text = '''
+t.Run("$1", func(t *testing.T) {
+	$0
+})'''

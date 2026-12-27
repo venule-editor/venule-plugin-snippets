@@ -1,0 +1,55 @@
+[[test]]
+name = "a loop in PHP, from gap to gap"
+open = "a.php"
+keys = "ofore<Tab>$users<Tab><Tab>echo 1;<Esc>"
+files = { "a.php" = "<?php\n" }
+[test.expect]
+text = "<?php\nforeach ($users as $item) {\n  echo 1;\n}\n"
+
+[[test]]
+name = "the variable of a PHP loop is the same everywhere"
+open = "a.php"
+keys = "ofor<Tab>n<Tab>$max<Esc>"
+files = { "a.php" = "<?php\n" }
+[test.expect]
+text = "<?php\nfor ($n = 0; $n < $max; $n++) {\n  \n}\n"
+
+[[test]]
+name = "a class is named like its file, and a method in it keeps the indentation"
+open = "Cart.php:4"
+keys = "oclass<Tab><Tab>pub<Tab>total<Tab><Tab>int<Tab>return 1;<Esc>"
+files = { "Cart.php" = "<?php\n\nif (1) {\n    }\n" }
+[test.expect]
+text = "<?php\n\nif (1) {\n    }\n    class Cart\n    {\n        public function total(): int\n        {\n            return 1;\n        }\n    }\n"
+
+[[test]]
+name = "a Vitest or Jest test"
+open = "a.test.ts"
+keys = "iit<Tab>adds<Tab><BS><Tab>x<Esc>"
+files = { "a.test.ts" = "" }
+[test.expect]
+text = "it('adds', () => {\n  x\n})\n"
+
+[[test]]
+name = "Go keeps its tabs"
+open = "a.go:2"
+keys = "oerr<Tab><Esc>"
+files = { "a.go" = "func a() {\n\tx()\n}\n" }
+[test.expect]
+text = "func a() {\n\tx()\n\tif err != nil {\n\t\treturn err\n\t}\n}\n"
+
+[[test]]
+name = "only the snippets of the language are listed"
+open = "a.py"
+keys = ":snippets<Enter>pytest"
+files = { "a.py" = "" }
+[test.expect]
+list = ["fix"]
+
+[[test]]
+name = "a word in another kind of file stays a word"
+open = "a.txt"
+keys = "ifore<Tab><Esc>"
+files = { "a.txt" = "" }
+[test.expect]
+text = "fore  \n"

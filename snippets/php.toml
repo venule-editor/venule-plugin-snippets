@@ -1,0 +1,174 @@
+[if]
+about = "if"
+text = '''
+if ($1) {
+    $0
+}'''
+
+[ife]
+about = "if and else"
+text = '''
+if ($1) {
+    $2
+} else {
+    $0
+}'''
+
+[fore]
+about = "foreach"
+text = '''
+foreach (${1:$items} as ${2:$item}) {
+    $0
+}'''
+
+[forek]
+about = "foreach with keys"
+text = '''
+foreach (${1:$items} as ${2:$key} => ${3:$value}) {
+    $0
+}'''
+
+[for]
+about = "for"
+text = '''
+for ($${1:i} = 0; $$1 < ${2:$count}; $$1++) {
+    $0
+}'''
+
+[while]
+about = "while"
+text = '''
+while ($1) {
+    $0
+}'''
+
+[switch]
+about = "switch"
+text = '''
+switch ($1) {
+    case $2:
+        $3
+        break;
+    default:
+        $0
+}'''
+
+[match]
+about = "match"
+text = '''
+match (${1:true}) {
+    $2 => $3,
+    default => $0,
+}'''
+
+[try]
+about = "try and catch"
+text = '''
+try {
+    $1
+} catch (${2:Throwable} $e) {
+    $0
+}'''
+
+[fn]
+about = "short function"
+text = 'fn ($1) => $0'
+
+[fun]
+about = "closure"
+text = '''
+function ($1) {
+    $0
+}'''
+
+[pub]
+about = "public method"
+text = '''
+public function ${1:name}($2): ${3:void}
+{
+    $0
+}'''
+
+[pro]
+about = "protected method"
+text = '''
+protected function ${1:name}($2): ${3:void}
+{
+    $0
+}'''
+
+[pri]
+about = "private method"
+text = '''
+private function ${1:name}($2): ${3:void}
+{
+    $0
+}'''
+
+[pubs]
+about = "public static method"
+text = '''
+public static function ${1:name}($2): ${3:self}
+{
+    $0
+}'''
+
+[con]
+about = "constructor"
+text = '''
+public function __construct(
+    private readonly ${1:Type} $${2:name},
+) {
+}$0'''
+
+[class]
+about = "class, named like the file"
+text = '''
+class ${1:$TM_FILENAME_BASE}
+{
+    $0
+}'''
+
+[doc]
+about = "doc block"
+text = '''
+/**
+ * $0
+ */'''
+
+[var]
+about = "type of a variable"
+text = '/** @var ${1:Type} $${2:name} */'
+
+[test]
+about = "PHPUnit test"
+text = '''
+public function test_${1:it_works}(): void
+{
+    $0
+}'''
+
+[it]
+about = "Pest test"
+text = '''
+it('${1:works}', function () {
+    $0
+});'''
+
+[desc]
+about = "Pest group"
+text = '''
+describe('$1', function () {
+    $0
+});'''
+
+[bef]
+about = "Pest: before each test"
+text = '''
+beforeEach(function () {
+    $0
+});'''
+
+[exp]
+about = "Pest expectation"
+text = 'expect($1)->toBe($2);$0'

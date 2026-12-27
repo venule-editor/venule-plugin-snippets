@@ -1,0 +1,119 @@
+[if]
+about = "if"
+text = '''
+if ($1) {
+    $0
+}'''
+
+[ife]
+about = "if and else"
+text = '''
+if ($1) {
+    $2
+} else {
+    $0
+}'''
+
+[forof]
+about = "for of"
+text = '''
+for (const ${1:item} of ${2:items}) {
+    $0
+}'''
+
+[for]
+about = "for"
+text = '''
+for (let ${1:i} = 0; $1 < ${2:items}.length; $1++) {
+    $0
+}'''
+
+[while]
+about = "while"
+text = '''
+while ($1) {
+    $0
+}'''
+
+[switch]
+about = "switch"
+text = '''
+switch ($1) {
+    case $2:
+        $3
+        break
+    default:
+        $0
+}'''
+
+[try]
+about = "try and catch"
+text = '''
+try {
+    $1
+} catch (${2:error}) {
+    $0
+}'''
+
+[fun]
+about = "function"
+text = '''
+function ${1:name}($2) {
+    $0
+}'''
+
+[af]
+about = "arrow function"
+text = '($1) => $0'
+
+[cf]
+about = "arrow function with a name"
+text = '''
+const ${1:name} = ($2) => {
+    $0
+}'''
+
+[imp]
+about = "import"
+text = "import { $2 } from '$1'$0"
+
+[exp]
+about = "export a function"
+text = '''
+export function ${1:name}($2) {
+    $0
+}'''
+
+[class]
+about = "class, named like the file"
+text = '''
+class ${1:$TM_FILENAME_BASE} {
+    constructor($2) {
+        $0
+    }
+}'''
+
+[cl]
+about = "console.log"
+text = 'console.log($1)$0'
+
+[desc]
+about = "group of tests"
+text = '''
+describe('$1', () => {
+    $0
+})'''
+
+[it]
+about = "test"
+text = '''
+it('$1', ${2:async }() => {
+    $0
+})'''
+
+[bef]
+about = "before each test"
+text = '''
+beforeEach(() => {
+    $0
+})'''

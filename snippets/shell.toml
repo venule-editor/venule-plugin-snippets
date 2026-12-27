@@ -1,0 +1,52 @@
+[bash]
+about = "first lines"
+text = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+$0'''
+
+[if]
+about = "if"
+text = '''
+if [[ $1 ]]; then
+    $0
+fi'''
+
+[ife]
+about = "if and else"
+text = '''
+if [[ $1 ]]; then
+    $2
+else
+    $0
+fi'''
+
+[for]
+about = "for"
+text = '''
+for ${1:file} in ${2:*}; do
+    $0
+done'''
+
+[while]
+about = "while"
+text = '''
+while ${1:read -r line}; do
+    $0
+done'''
+
+[case]
+about = "case"
+text = '''
+case "$1" in
+    $2) $3 ;;
+    *) $0 ;;
+esac'''
+
+[fun]
+about = "function"
+text = '''
+${1:name}() {
+    $0
+}'''

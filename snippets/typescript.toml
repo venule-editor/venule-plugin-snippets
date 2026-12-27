@@ -1,0 +1,17 @@
+[int]
+about = "interface"
+text = '''
+interface ${1:Name} {
+    $0
+}'''
+
+[type]
+about = "type"
+text = 'type ${1:Name} = $0'
+
+[enum]
+about = "enum"
+text = '''
+enum ${1:Name} {
+    $0
+}'''

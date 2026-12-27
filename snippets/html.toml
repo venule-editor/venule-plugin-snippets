@@ -1,0 +1,39 @@
+[a]
+about = "link"
+text = '<a href="$1">$2</a>$0'
+
+[img]
+about = "image"
+text = '<img src="$1" alt="$2">$0'
+
+[ul]
+about = "list"
+text = '''
+<ul>
+    <li>$1</li>
+</ul>$0'''
+
+[btn]
+about = "button"
+text = '<button type="${1:button}">$2</button>$0'
+
+[inp]
+about = "input with a label"
+text = '''
+<label for="${1:name}">$2</label>
+<input id="$1" name="$1" type="${3:text}">$0'''
+
+[html]
+about = "page"
+text = '''
+<!doctype html>
+<html lang="${1:en}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>$2</title>
+</head>
+<body>
+    $0
+</body>
+</html>'''

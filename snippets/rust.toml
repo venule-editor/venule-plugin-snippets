@@ -1,0 +1,88 @@
+[if]
+about = "if"
+text = '''
+if $1 {
+    $0
+}'''
+
+[ifl]
+about = "if let"
+text = '''
+if let ${1:Some(x)} = $2 {
+    $0
+}'''
+
+[for]
+about = "for"
+text = '''
+for ${1:item} in ${2:items} {
+    $0
+}'''
+
+[match]
+about = "match"
+text = '''
+match $1 {
+    $2 => $3,
+    _ => $0,
+}'''
+
+[fn]
+about = "function"
+text = '''
+fn ${1:name}($2) {
+    $0
+}'''
+
+[pfn]
+about = "public function"
+text = '''
+pub fn ${1:name}($2) {
+    $0
+}'''
+
+[str]
+about = "struct"
+text = '''
+struct ${1:Name} {
+    $0
+}'''
+
+[enum]
+about = "enum"
+text = '''
+enum ${1:Name} {
+    $0
+}'''
+
+[impl]
+about = "impl"
+text = '''
+impl ${1:Name} {
+    $0
+}'''
+
+[der]
+about = "derive"
+text = '#[derive(${1:Debug, Clone})]$0'
+
+[test]
+about = "test"
+text = '''
+#[test]
+fn ${1:works}() {
+    $0
+}'''
+
+[tests]
+about = "module with tests"
+text = '''
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ${1:works}() {
+        $0
+    }
+}'''
